@@ -16,4 +16,26 @@ class StockOf100Yen
   def pop
     @number_of_100yen.pop
   end
+
+  def not_have_change?
+    size < 4
+  end
+
+  def take_out_change
+    coins = []
+    4.times do
+      coins.push(pop)
+    end
+    coins
+  end
+
+  private # 以下のsizeメソッド・popメソッドは他所から呼び出す必要がないのでprivateメソッドに変更します。
+
+  def size
+    @number_of_100yen.length
+  end
+
+  def pop
+    @number_of_100yen.pop
+  end
 end
